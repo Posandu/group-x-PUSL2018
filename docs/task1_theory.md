@@ -57,7 +57,7 @@ $$\hat{\pi} = 4 \cdot \frac{N_{\text{hit}}}{N} = \frac{4 N_{\text{hit}}}{N}$$
 | Explanation | Python code | Role in Simulation |
 | :--- | :---: | :--- |
 |Pick a random $(x, y)$ spot on the board|`random.uniform(-1,1)` for `x` and `y`|Picks a random landing spot on the 2m x 2m square|
-|Total arrows shot ($N$)|`N = 100000`|Sets the total number of shots to 100,000|
+|Total arrows shot ($N$)|`N = 100000`|Sets the total number of shots to 100,000 (100k is one of the trial sizes out of 1k, 10k, 100k, 1000k used across the simulation runs)|
 |Check if the arrow hit the $r = 1m$ circle|`if  x**2  +  y**2  <=  1:`|Tests if $x^2 + y^2 \le 1$|
 |Counts hits and misses|`hits += 1` and `misses += 1`|Keeps track of total hits and misses|
 |Simulated hit rate ($\frac{N_{\text{hit}}}{N}$)|`probability = hits / N`|Calculates the hit rate from the simulation|
@@ -101,11 +101,11 @@ $$\hat{\pi}_{\text{bullseye}} = 16 \cdot \frac{N_{\text{bullseye}}}{N} = \frac{1
 
 
 ## 6. Important notes and observations
-- **More arrows give better answers**: When $N$ is small, luck causes the estimated $\pi$ to jump around. As $N$ becomes larger, random fluctuations balance out and the estimate gets much closer to $\pi \approx 3.14159$.
+- **More arrows give better answers**: When $N$ is small, luck causes the estimated $\pi$ to jump around. As $N$ becomes larger (scaling up through 1k, 10k, 100k, 1000k arrows), random fluctuations balance out and the estimate gets much closer to $\pi \approx 3.14159$.
 
 - **Why the smaller bullseye is less steady**: Cutting the radius in half shrinks the target area to a quarter of its original size thus, reducing the hit chance from $78.54\%$ to $19.64\%$. Because hits happen less often and the small luck difference gets multiplied by 16 instead of 4, the 0.5m estimate jumps around much more unless even more arrows are shot.
 
-- **Using mean and mode across multiple instances**: Running the simulation several times for the same $N$ allows us to check the mean and mode rather than relying on the luck of getting a good run or an unlucky one.
+- **Using mean and mode across multiple instances**: Running the simulation several times for the same $N$ (such as across 1k, 10k, 100k and 1000k trials) allows us to check the mean and mode rather than relying on the luck of getting a good run or an unlucky one.
 
 - **Limitations**: Random simulation is easy to set up and understand, but it only gives an approximation and usually needs many trials to reach high accuracy.
 
