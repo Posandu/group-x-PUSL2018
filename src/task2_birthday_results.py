@@ -6,7 +6,7 @@ results = []
 
 #Run the simulation for 22 & 23 people
 for size in (22, 23):
-    exact = exact_probability(size)
+    exact = float(exact_probability(size))
 
     for trials in (500, 100000):
         shared = simulate(size, trials)
@@ -20,7 +20,7 @@ for size in (22, 23):
 with open("data/birthday_results.csv", "w") as file:
     writer = csv.writer(file)
 
-    writer.writerow(["Group Size", "Trials", "Shared Birthdays", "Simulated Probability", "Exact Prbability", "Difference"])
+    writer.writerow(["Group Size", "Trials", "Shared Birthdays", "Simulated Probability", "Exact Probability", "Difference"])
 
     writer.writerows(results)
 
