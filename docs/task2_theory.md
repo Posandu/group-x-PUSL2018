@@ -74,8 +74,6 @@ The table below shows the results from `data/birthday_results.csv`.
 | 23 | 500 | 265 | 0.53 | 0.507297 | 0.022703 |
 | 23 | 100000 | 50702 | 0.50702 | 0.507297 | 0.000277 |
 
-Note: the exact fractions are 95139/200000 for 22 people and 507297/1000000 for 23 people.
-
 The smallest group size with exact probability above 0.5 is 23.
 
 ## 5. Discussion
