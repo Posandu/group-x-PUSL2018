@@ -53,13 +53,13 @@ The study includes:
 - Comparison between theoretical and simulated results
 - Identification of the smallest group size for which the probability exceeds 0.5
 
-Simulation experiments are performed using a group size of 23 individuals across 500 trials.
+Simulation experiments are performed using group sizes of 22 and 23 individuals across 500 trials and 100,000 trials.
 
 ---
 
 ### Extension Investigation
 
-An additional investigation is conducted beyond the minimum coursework requirements to further explore probabilistic behaviour and provide supplementary analytical insights.
+An additional investigation is conducted beyond the minimum coursework requirements to explore how the shared birthday probability changes for group sizes from 10 to 50 and provide supplementary analytical insights.
 
 ---
 
@@ -85,7 +85,8 @@ group-x-PUSL2018/
 
 ├── src/
 │   ├── task1_archery.py
-│   └── task2_birthday.py
+│   ├── task2_birthday.py
+│   └── task2_birthday_results.py
 
 ├── data/
 │   ├── archery_results.csv
@@ -128,13 +129,14 @@ Recorded results:
 
 Simulation parameters:
 
-- Group size: 23 individuals
-- 500 simulation trials
+- Group sizes: 22 and 23 individuals
+- 500 trials and 100,000 trials
 
 Recorded results:
 
 - Exact probability
 - Simulated probability
+- Difference between simulated and exact probability
 - Minimum group size with probability greater than 0.5
 
 ---
@@ -163,7 +165,7 @@ The complete statistical analysis is presented within the Excel workbook and fin
 
 - random
 - math
-- statistics
+- fractions
 - csv
 
 ### Supporting Software
@@ -196,10 +198,4 @@ A detailed record of individual contributions is provided within the final repor
 
 Git and GitHub were used throughout the project to support collaborative development, contribution tracking, version management, and integration of project components.
 
-Development work was managed through independent branches, commits, and pull requests to ensure traceable contributions and maintain project consistency.
-
----
-
-## Academic Integrity
-
-All sources, references, and supporting materials used during the completion of this coursework are acknowledged appropriately within the accompanying report in accordance with academic integrity requirements.
+Development work was managed through regular commits on the main branch to ensure traceable contributions and maintain project consistency.
