@@ -1,59 +1,27 @@
+import math
 import random
-import math 
 
-N = 100000 #Numbers of arrows used
 
-hits = 0
-misses = 0
+def shoot_arrows(n):
+    hits = 0
+    bullseye_hits = 0
+    for _ in range(n):
+        x = random.uniform(-1, 1)
+        y = random.uniform(-1, 1)
+        if x**2 + y**2 <= 1:
+            hits += 1
+        if x**2 + y**2 <= 0.25:
+            bullseye_hits += 1
+    return hits, bullseye_hits
 
-#Smaller Bulleye hits and misses
-bullseye_hits = 0
-bullseye_misses = 0
 
-for i in range(N): #Simulating shooting arrow
-  #This generates the random coordinates 
-  x = random.uniform(-1,1)
-  y = random.uniform(-1,1)
+def main():
+    n = 100000
+    hits, bullseye_hits = shoot_arrows(n)
 
-  #Confirms if the arrows have successfully hit the target
-  if x**2 + y**2 <= 1:
-    hits += 1
-  else:
-    misses += 1
+    print(f"Target r = 1m: P(hit) = {hits / n} (theory {math.pi / 4:.6f}), pi = {4 * hits / n}")
+    print(f"Bullseye r = 0.5m: P(hit) = {bullseye_hits / n} (theory {math.pi / 16:.6f}), pi = {16 * bullseye_hits / n}")
 
-  #Checks if the arrow hits the smaller bullseye when r = 0.5m
-  if x**2 + y**2 <= 0.25:
-    bullseye_hits += 1
-  else:
-    bullseye_misses += 1
 
-#Probability calculation section
-probability = hits / N
-
-#Estimation of "π"
-estimated_pi = 4 * probability
-
-#Displaying of Results
-print("Target Results with Radius 1m")
-print("Total Number of Arrows:",N)
-print("Hits Made:",hits)
-print("Misses Made:",misses)
-print("Estimated Hit Probability:",probability)
-print("Theoretical Hit Probability:",math.pi / 4)
-print("Estimated Pi:",estimated_pi)
-print("Actual Pi:",math.pi)
-
-#Smaller Bullseye Probability Calculation
-bullseye_probability = bullseye_hits / N
-
-#Estimation of Pi
-bullseye_estimated_pi = 16 * bullseye_probability
-
-#Displaying Smaller Bullseye Results
-print("\nTarget Results with Radius 0.5m")
-print("Bullseye Hits Made:", bullseye_hits)
-print("Bullseye Misses Made:", bullseye_misses)
-print("Estimated Hit Probability:", bullseye_probability)
-print("Theoretical Hit Probability:", math.pi / 16)
-print("Estimated Pi:", bullseye_estimated_pi)
-print("Actual Pi:", math.pi)
+if __name__ == "__main__":
+    main()
