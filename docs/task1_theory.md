@@ -59,11 +59,12 @@ $$\hat{\pi} = 4 \cdot \frac{N_{\text{hit}}}{N} = \frac{4 N_{\text{hit}}}{N}$$
 |Pick a random $(x, y)$ spot on the board|`random.uniform(-1,1)` for `x` and `y`|Picks a random landing spot on the 2m x 2m square|
 |Total arrows shot ($N$)|`N = 100000`|Sets the total number of shots to 100,000 (100k is one of the trial sizes out of 1k, 10k, 100k, 1000k used across the simulation runs)|
 |Check if the arrow hit the $r = 1m$ circle|`if  x**2  +  y**2  <=  1:`|Tests if $x^2 + y^2 \le 1$|
-|Counts hits and misses|`hits += 1` and `misses += 1`|Keeps track of total hits and misses|
+|Counts hits and misses|`hits += 1` and `misses = N - hits`|Keeps track of total hits and misses|
 |Simulated hit rate ($\frac{N_{\text{hit}}}{N}$)|`probability = hits / N`|Calculates the hit rate from the simulation|
 |Exact math hit chance ($\frac{\pi}{4}$)|`math.pi / 4`|Gives the exact target value ($\approx 0.7854$) to compare against|
 |Estimated $\pi$ ($4 \cdot \frac{N_{\text{hit}}}{N}$)|`estimated_pi = 4 * probability`|Multiplies the hit rate by 4 to estimate $\pi$|
 |True value of $\pi$|`math.pi`|Gives the real value of $\pi$ ($\approx 3.14159$) to check the accuracy|
+|Run every experiment|`task1_archery_results.py`|Runs N = 1k, 10k, 100k and 1000k, 10 times each, for both targets and saves every run to `data/archery_results.csv`|
 
 
 ## 5. Smaller bullseye target (r = 0.5m)

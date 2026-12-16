@@ -69,10 +69,10 @@ The table below shows the results from `data/birthday_results.csv`.
 
 | Group Size | Trials | Shared Birthdays | Simulated Probability | Exact Probability | Difference |
 |---|---:|---:|---:|---:|---:|
-| 22 | 500 | 245 | 0.49 | 0.475695 | 0.014305 |
-| 22 | 100000 | 47808 | 0.47808 | 0.475695 | 0.002385 |
-| 23 | 500 | 265 | 0.53 | 0.507297 | 0.022703 |
-| 23 | 100000 | 50702 | 0.50702 | 0.507297 | 0.000277 |
+| 22 | 500 | 214 | 0.428 | 0.475695 | 0.047695 |
+| 22 | 100000 | 47934 | 0.47934 | 0.475695 | 0.003645 |
+| 23 | 500 | 238 | 0.476 | 0.507297 | 0.031297 |
+| 23 | 100000 | 50640 | 0.5064 | 0.507297 | 0.000897 |
 
 The smallest group size with exact probability above 0.5 is 23.
 
@@ -80,13 +80,13 @@ The smallest group size with exact probability above 0.5 is 23.
 
 Looking at the results, the simulation gets much closer to the exact probability when we use 100,000 trials instead of 500 trials.
 
-For 23 people, the exact probability is 0.507297. With only 500 trials we got 0.53, which is off by 0.022703. With 100,000 trials we got 0.50702, which is only off by 0.000277.
+For 23 people, the exact probability is 0.507297. With only 500 trials we got 0.476, which is off by 0.031297. This is even below 0.5, so 500 trials alone is not enough to confirm that 23 people pass 50%. With 100,000 trials we got 0.5064, which is only off by 0.000897.
 
-The same thing happens for 22 people. The exact value is 0.475695. The 500-trial run gave 0.49 (difference 0.014305), while the 100,000-trial run gave 0.47808 (difference 0.002385).
+The same thing happens for 22 people. The exact value is 0.475695. The 500-trial run gave 0.428 (difference 0.047695), while the 100,000-trial run gave 0.47934 (difference 0.003645).
 
 This difference is normal because each trial is random. A smaller number of trials has more random error, while a very large number of trials averages out and gets closer to the true value.
 
-The results also confirm the theory that 22 people is not enough to pass 50%, while 23 people is. Even at 100,000 trials, the simulated value for 22 people stays below 0.5 and the value for 23 people stays above 0.5.
+The results also confirm the theory that 22 people is not enough to pass 50%, while 23 people is. At 100,000 trials, the simulated value for 22 people stays below 0.5 and the value for 23 people stays above 0.5.
 
 ## 6. Conclusion
 

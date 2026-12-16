@@ -19,7 +19,7 @@ def simulate(group_size, trials):
 def main():
     probability = exact_probability(23)
     print(f"Ways all 23 birthdays are different: {perm(365, 23)}")
-    print(f"Exact probability for 23 people: {float(probability):.6f}")
+    print(f"Exact probability for 23 people: {probability} ({float(probability):.6f})")
 
     shared = simulate(23, 500)
     print(f"500-trial simulation for 23 people: {shared}/500 = {shared / 500:.3f}")
@@ -29,9 +29,11 @@ def main():
         group_size += 1
     print(f"Smallest group with exact probability above 0.5: {group_size}")
 
+    trials = 100000
     for size in (group_size - 1, group_size):
-        shared = simulate(size, 100000)
-        print(f"{size} people: exact {float(exact_probability(size)):.6f}, simulated {shared / 100000:.6f}")
+        shared = simulate(size, trials)
+        exact = float(exact_probability(size))
+        print(f"{size} people: exact {exact:.6f}, simulated {shared}/{trials} = {shared / trials:.6f}")
 
 
 if __name__ == "__main__":
