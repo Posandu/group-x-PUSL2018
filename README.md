@@ -102,7 +102,8 @@ group-x-PUSL2018/
 │   └── simulation_results.xlsx
 
 └── report/
-    └── coursework_report.docx
+    ├── coursework_report.docx
+    └── coursework_report.pdf
 ```
 
 ---
